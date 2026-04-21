@@ -1,0 +1,268 @@
+/* =============================================================
+   shared-state-demo.css
+   ============================================================= */
+
+/* ─── Variables ────────────────────────────────────────────── */
+.ssd-widget {
+    --ssd-font:        -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --ssd-radius:      10px;
+    --ssd-border:      #e2e6ed;
+    --ssd-pad:         20px;
+
+    /* Widget 1 — blue */
+    --ssd-blue:        #1a56db;
+    --ssd-blue-light:  #eff4ff;
+    --ssd-blue-border: #c3d4fb;
+
+    /* Widget 2 — amber */
+    --ssd-amber:       #b45309;
+    --ssd-amber-light: #fffbeb;
+    --ssd-amber-border:#fde68a;
+
+    /* Items */
+    --ssd-item-bg:     #ffffff;
+    --ssd-item-hover:  #22587B;
+    --ssd-item-sel:    #1a56db;
+}
+
+/* ─── Shell ────────────────────────────────────────────────── */
+.ssd-widget {
+    font-family:    var(--ssd-font);
+    border:         1px solid var(--ssd-border);
+    border-radius:  var(--ssd-radius);
+    background:     #ffffff;
+    box-shadow:     0 2px 12px rgba(0,0,0,.06);
+    overflow:       hidden;
+    max-width:      480px;
+    transition:     box-shadow .2s, outline .15s;
+}
+
+/* Pulse effect — triggered cross-widget via state flag */
+@keyframes ssd-pulse {
+    0%   { box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+    40%  { box-shadow: 0 0 0 4px rgba(26,86,219,.25), 0 2px 20px rgba(26,86,219,.15); }
+    100% { box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+}
+.ssd-widget--selector.is-pulsing {
+    animation: ssd-pulse 0.6s ease-out;
+}
+@keyframes ssd-pulse-amber {
+    0%   { box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+    40%  { box-shadow: 0 0 0 4px rgba(180,83,9,.22), 0 2px 20px rgba(180,83,9,.12); }
+    100% { box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+}
+.ssd-widget--reactor.is-pulsing {
+    animation: ssd-pulse-amber 0.6s ease-out;
+}
+
+/* ─── Header ───────────────────────────────────────────────── */
+.ssd-widget__header {
+    padding: var(--ssd-pad) var(--ssd-pad) 14px;
+    border-bottom: 1px solid var(--ssd-border);
+}
+
+.ssd-widget__badge {
+    display:       inline-block;
+    font-size:     11px;
+    font-weight:   700;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    border-radius: 4px;
+    padding:       2px 8px;
+    margin-bottom: 8px;
+}
+.ssd-widget__badge--blue  { background: var(--ssd-blue-light);  color: var(--ssd-blue);  border: 1px solid var(--ssd-blue-border); }
+.ssd-widget__badge--amber { background: var(--ssd-amber-light); color: var(--ssd-amber); border: 1px solid var(--ssd-amber-border); }
+
+.ssd-widget__title {
+    margin: 0 0 4px;
+    font-size:   15px;
+    font-weight: 600;
+    color:       #1e293b;
+}
+.ssd-widget__desc {
+    margin: 0;
+    font-size: 12.5px;
+    color:     #64748b;
+    line-height: 1.5;
+}
+
+/* ─── Widget 1 item list ───────────────────────────────────── */
+.ssd-widget__list {
+    padding: 14px var(--ssd-pad);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.ssd-item {
+    appearance: none;
+    -webkit-appearance: none;
+    border:     none;
+    outline:    none;
+    cursor:     pointer;
+
+    display:        flex;
+    align-items:    center;
+    gap:            10px;
+    padding:        10px 14px;
+    border-radius:  7px;
+    background:     var(--ssd-item-bg);
+    border:         1.5px solid #dde2ea;
+    color:          #3d4757;
+    font-family:    var(--ssd-font);
+    font-size:      13.5px;
+    font-weight:    500;
+    text-align:     left;
+    width:          100%;
+    transition:     background .15s, border-color .15s, color .15s, box-shadow .15s, transform .1s;
+    user-select:    none;
+}
+
+.ssd-item:hover {
+    background:   var(--ssd-item-hover);
+    border-color: var(--ssd-item-hover);
+    color:        #ffffff;
+    transform:    translateX(3px);
+    box-shadow:   none;
+}
+
+.ssd-item.is-selected {
+    background:   var(--ssd-item-sel);
+    border-color: var(--ssd-item-sel);
+    color:        #ffffff;
+    font-weight:  600;
+    box-shadow:   0 3px 10px rgba(26,86,219,.28);
+}
+
+.ssd-item.is-selected:hover {
+    background:   var(--ssd-item-hover);
+    border-color: var(--ssd-item-hover);
+    box-shadow:   none;
+}
+
+.ssd-item__check {
+    font-size:   11px;
+    opacity:     0;
+    transition:  opacity .15s;
+    flex-shrink: 0;
+}
+.ssd-item.is-selected .ssd-item__check {
+    opacity: 1;
+}
+
+/* ─── Widget 2 reactor list ────────────────────────────────── */
+.ssd-reactor__list {
+    padding:    14px var(--ssd-pad) 10px;
+    min-height: 80px;
+    display:    flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.ssd-reactor__empty {
+    display:     flex;
+    align-items: center;
+    gap:         10px;
+    color:       #94a3b8;
+    font-size:   13px;
+    font-style:  italic;
+    padding:     10px 0;
+    transition:  opacity .2s;
+}
+.ssd-reactor__empty.is-hidden {
+    display: none;
+}
+.ssd-reactor__empty-icon {
+    font-size: 18px;
+    opacity:   .4;
+}
+
+.ssd-reactor__item {
+    display:     flex;
+    align-items: center;
+    gap:         10px;
+    padding:     8px 12px;
+    border-radius: 6px;
+    background:  var(--ssd-amber-light);
+    border:      1px solid var(--ssd-amber-border);
+    font-size:   13.5px;
+    font-weight: 500;
+    color:       #78350f;
+    animation:   ssd-slide-in .2s ease-out;
+}
+@keyframes ssd-slide-in {
+    from { opacity: 0; transform: translateX(-8px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+.ssd-reactor__item-dot {
+    width:        8px;
+    height:       8px;
+    border-radius:50%;
+    background:   var(--ssd-amber);
+    flex-shrink:  0;
+}
+
+/* ─── Counter ──────────────────────────────────────────────── */
+.ssd-reactor__counter {
+    display:         flex;
+    align-items:     baseline;
+    gap:             6px;
+    padding:         6px var(--ssd-pad) 10px;
+}
+.ssd-reactor__count {
+    font-size:   28px;
+    font-weight: 700;
+    color:       var(--ssd-amber);
+    line-height: 1;
+    transition:  color .2s;
+}
+.ssd-reactor__count-label {
+    font-size:  12px;
+    color:      #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+/* ─── Footer ───────────────────────────────────────────────── */
+.ssd-widget__footer {
+    padding:      12px var(--ssd-pad) var(--ssd-pad);
+    border-top:   1px solid var(--ssd-border);
+    background:   #f8f9fb;
+    display:      flex;
+    align-items:  center;
+    justify-content: space-between;
+}
+.ssd-widget__hint {
+    font-size: 13px;
+    color:     #64748b;
+}
+
+/* Clear button */
+.ssd-clear-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border:  none;
+    outline: none;
+    cursor:  pointer;
+
+    padding:       9px 16px;
+    border-radius: 7px;
+    background:    #fef2f2;
+    border:        1.5px solid #fecaca;
+    color:         #b91c1c;
+    font-family:   var(--ssd-font);
+    font-size:     13px;
+    font-weight:   600;
+    width:         100%;
+    transition:    background .15s, opacity .15s, transform .1s;
+}
+.ssd-clear-btn:hover:not(:disabled) {
+    background: #fee2e2;
+    transform:  translateY(-1px);
+}
+.ssd-clear-btn:disabled {
+    opacity: .4;
+    cursor:  not-allowed;
+}
